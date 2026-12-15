@@ -1,0 +1,7 @@
+Switch potential and adaptive one-bit lists through k=4: 35122 lists
+Three-point replay: 384 family/law pairs, 8448 ordered target pairs
+Masked splits: 82944  Paired splits: 124416  Event thresholds: 1504
+Exact support inversion at N=1152 and 2N=2304: 384 endpoints, 6 zero certificates
+Two-point example: 3060 samples, including q=0 and q=2^(-100)
+Scalar checks (trivial, moderate, large with 1-d >= e, large with 1-d < e): 8998 1346 2651 68
+PASS  All comparisons used integers or exact rational arithmetic.

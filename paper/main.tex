@@ -1,0 +1,336 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[hmargin=26mm,top=24mm,bottom=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[expansion=false]{microtype}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{19,65,94}
+\usepackage[colorlinks=true,allcolors=ink,pdfauthor={Yuanhongde Wang},
+pdftitle={Relatively smart learning without additive error}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\err}{\operatorname{err}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\mathrm d}
+\setlength{\emergencystretch}{2em}
+\linespread{1.05}
+\raggedbottom
+\title{\vspace{-1.1cm}\bfseries\color{ink}Relatively smart learning without additive error}
+\author{Yuanhongde Wang\\[-1pt]\small Independent researcher}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Can a supervised learner compete multiplicatively with every error bound
+that a marginal-specific learner can certify from unlabeled data?
+We answer the question in footnote 4 of Dughmi and Pour (COLT 2026)
+affirmatively for distribution-free realizable binary classification.
+Every proper consistent learner on $128m(m+1)^2$ examples has expected
+error at most 64 times any certifiable error at $m$ examples. The bound
+includes zero. The main step controls the probability that a hypothesis
+agrees with the sample while disagreeing with the truth almost everywhere.
+A random subset of the sample determines a candidate hypothesis. Predicting
+that hypothesis from $m$ labels would reveal too much about the subset
+unless the event is rare.
+\end{abstract}
+
+\section{Question and answer}
+Let $\HH\subseteq\{0,1\}^{\mathcal X}$ be nonempty. Write
+$d_D(f,g)=\Prb_{x\sim D}[f(x)\ne g(x)]$ for a marginal $D$ on $\mathcal X$.
+For $S\sim D^j$ let $S_h$ be the ordered sample labeled by $h$. The risk
+of a learner $A$ is
+\[
+ R_A(D,j)=\sup_{h\in\HH}\E_{S\sim D^j}\,d_D(A(S_h),h).
+\]
+We include learner randomness in expectations. A sound certifier for $A$
+is a function $C$ of unlabeled samples with values in $[0,1]$ such that
+$R_A(Q,j)\le \E_{Q^j} C$ for \emph{every} marginal $Q$ and size $j$.
+A rate $\eps$ is certifiable if for each $D$ there is a pair $(A,C)$
+with that soundness property and $\E_{D^j} C\le\eps(D,j)$ for all $j$.
+Only this pair may be tailored to $D$.
+
+Dughmi and Pour \cite[Definition 2.5 and footnote 4]{DP} ask whether the
+additive allowance in relatively smart learning can be set to zero.
+Their main positive result concerns all marginals. We work in this
+distribution-free setting under the same standard measurability assumptions
+for learners, hypotheses, risks and certifiers. On countable discrete domains
+there is no measurability qualification.
+
+\begin{theorem}\label{main}
+For each $m\ge1$ put $n=128m(m+1)^2$. For every proper consistent learner
+$B$, every marginal $D$ and every certifiable rate $\eps$,
+\[
+                  R_B(D,n)\le 64\,\eps(D,m).
+\]
+If size zero is allowed, one may take $n(0)=1$.
+\end{theorem}
+
+A proper consistent learner chooses a member of $\HH$ fitting all the
+labels. Thus any rule for breaking realizable empirical risk minimization
+ties works, and the sample size depends only on $m$. The positive-slack
+bounds of \cite[Theorem 3.2]{DP} and \cite[Theorem 3.1]{DP2} use a sample
+size growing as the slack tends to zero. The latter proves the positive-slack
+ERM result, answering a different question in \cite{DP}. Our proof below
+is self-contained. We use their idea of testing soundness on empirical
+marginals. We do not determine the best sample exponent at zero slack.
+
+\paragraph{Why a second estimate is needed.}
+Fix a pair $(A,C)$ as above and let $e=\E_{D^m}C$. For any two hypotheses
+at distance $d$, the chance all $m$ labels coincide is $(1-d)^m$.
+On that event the same prediction rule must serve both hypotheses.
+The triangle inequality, followed by soundness, gives
+\begin{equation}\label{pair}
+                        d(1-d)^m\le 2e.
+\end{equation}
+One can couple the coins identically, including at $m=0$, where the same
+argument proves the last assertion of Theorem~\ref{main}.
+If $d$ is small, \eqref{pair} is powerful. If $d$ approaches one,
+the right scale can be smaller than any positive function of $m$ alone.
+We will bound the probability of finding \emph{any} consistent hypothesis
+at distance at least $d$ in terms of $1-d$ and $e$.
+
+\section{Predicting a labeling selected by fair switches}
+
+In Sections 2--4 take $D$ of finite support. We may choose representatives
+of the finitely many restrictions of $\HH$ to that support. Fix $h\in\HH$.
+Take $k$ pairs of positions. Independent fair switches assign one position
+of each pair to a test set and the other to a training set. A pair may
+contain one dummy position, which always counts as correct. For any fixed
+prediction vector let $T,U$ denote its numbers of test and training
+mistakes against $h$.
+
+\begin{lemma}[Information in $m$ labels]\label{code}
+Given a fixed list of at most $2^m$ prediction vectors, the switch vector
+may choose any list member. Its counts satisfy $\E[T-2U]\le 2m+2$.
+\end{lemma}
+\begin{proof}
+For a fixed vector the potential $(3/2)^{T-2U}$ factors over pairs.
+The expected factors for zero, one and two mistakes in a pair are,
+respectively, $1$, $(3/2+4/9)/2$ and $2/3$. The expected potential
+of the selected vector is at most the sum of the expectations, hence
+at most $2^m$. For an integer $z$,
+\[
+             z\le 2m+2(3/2)^z/2^m .
+\]
+For $z>2m$ this follows from $(3/2)^{2m}\ge 2^m$ and
+$(3/2)^{z-2m}\ge 1+(z-2m)/2$. Apply this inequality to $T-2U$.
+\end{proof}
+
+Let $S$ denote the pool of $L$ real positions, $Q_S$ the uniform
+distribution on them, with repetitions, and $c(S)=\E_{Q_S^m}C$.
+For each switch vector $s$ let $g_s\in\HH$ agree with $h$ on the training
+positions. It may depend on all of $S$ and $s$. Denote its test mistake
+count against $h$ by $V_s$.
+\begin{lemma}[Fixed pool]\label{pool}
+For each such pool and family, $\E_s V_s\le 2m+2+2L c(S)$.
+\end{lemma}
+\begin{proof}
+Choose $m$ indices independently and uniformly from the $L$ real positions,
+independently of the switches. Give $A$ the corresponding examples labeled
+by $g_s$. For fixed indices and fixed coins its possible outputs on the
+pool form a list of size at most $2^m$, one per binary message. This list
+is fixed before seeing $s$. Let $W$ be the number of positions on which
+the chosen prediction differs from $g_s$. Each training error against $h$
+is among these differences. Therefore $V_s\le T+(W-U)\le T-2U+2W$.
+Use Lemma~\ref{code}, then average over indices and coins. For each fixed
+$s$, soundness on $Q_S$ gives $\E[W\mid S,s]\le Lc(S)$, even though the
+target depends on the switches.
+\end{proof}
+
+We record a useful refinement of the empirical marginal argument.
+If $S\sim D^L$ and $F$ is an event determined by $S$, then
+\begin{equation}\label{collision}
+          \E[\ind_F c(S)]\le e+\Prb(F)\frac{m(m-1)}{2L}.
+\end{equation}
+For the draws of $m$ indices, the event of any repeated index is
+independent of $F$ and has probability at most $\binom m2/L$.
+There we use $C\le1$. For each tuple of distinct indices drop
+$\ind_F$ by nonnegativity. The selected points are then i.i.d.\ from
+$D$, including when $D$ has atoms. The factor $\Prb(F)$ on the
+collision term will be essential.
+
+\section{Two bounds on the worst consistent error}
+
+Write $Z(S)$ for the largest $d_D(g,h)$ among hypotheses matching $h$
+on $S$, and $p_k(d)=\Prb_{S\sim D^k}[Z(S)\ge d]$. Fix $d\in[0,1]$,
+abbreviate $p=p_k(d)$ and put $M=(m+1)^2$ for $m\ge1$.
+\begin{proposition}\label{bounds}
+For every $k\ge1$,
+\begin{align}
+           d p &\le 4e+M/k,                                      \label{usual}\\
+           p/2 &\le (1-d)/2+2e+pM/k.                            \label{rare}
+\end{align}
+\end{proposition}
+\begin{proof}
+For \eqref{usual}, draw $2k$ independent points from $D$ in pairs.
+Use the switches of Lemma~\ref{pool}. Choose $g_s$ maximizing the
+distance to $h$ subject to consistency on the training half, breaking
+ties using just that half. Conditional on the switches the training and
+test samples are independent, both of law $D^k$. Thus
+$\E V_s=k\E Z(S_{\rm train})\ge kdp$.
+Lemma~\ref{pool} and \eqref{collision} with the sure event give
+\[
+ kdp\le 2m+2+4k\left(e+\frac{m(m-1)}{4k}\right)
+      \le 4ke+M.
+\]
+Here $2m+2+m(m-1)=m^2+m+2\le M$.
+
+For \eqref{rare}, draw only $k$ real positions $S$ and pair each with
+a dummy. Let $F=\{Z(S)\ge d\}$, which is independent of the switches.
+Use the same maximization rule on the real training positions. Write
+$G$ for the event that the chosen $g_s$ has distance at least $d$.
+We have $F\subseteq G$, since a witness on all of $S$ still fits the
+training subset.
+
+Let $J$ be the real test positions and $W'$ the number of agreements
+between $g_s$ and $h$ there. The expected size of $J$ is $k/2$.
+Conditional on the switches and the training data, $G$ and $g_s$ are
+fixed and the points in $J$ are still independent draws from $D$.
+Consequently
+\[
+ \E[\ind_F W']\le \E[\ind_G W']\le (1-d)\,k/2,
+ \qquad
+ \E[\ind_F V_s]=\E[\ind_F(|J|-W')]\ge kp/2-(1-d)k/2.
+\]
+Conditioning on $F$ directly could invalidate the independence of the
+test points. Only the larger event $G$ is used for this estimate.
+For the upper bound we keep the smaller event $F$, multiply the fixed-pool
+inequality by $\ind_F$ and use \eqref{collision} to get
+\[
+ \E[\ind_F V_s]\le p(2m+2)+2k\left(e+p\,\frac{m(m-1)}{2k}\right)
+                 \le 2ke+p M.
+\]
+Combining the inequalities proves \eqref{rare}.
+\end{proof}
+
+The difference between the estimates is most visible at $d=1$.
+For $k$ a sufficiently large multiple of $M$, \eqref{rare} bounds
+$p_k(1)$ by a constant times $e$, with no residual term. The same
+argument also controls distances arbitrarily close to one.
+
+\section{Amplification and expected error}
+
+A witness on an entire sample works on every subsample. For disjoint
+independent blocks of size $k$ this gives
+\begin{equation}\label{block}
+                p_N(d)\le p_k(d)^r \qquad (rk\le N).
+\end{equation}
+Different blocks are allowed to have different witnesses.
+
+\begin{lemma}\label{weak}
+Let $N=64mM$. For each distance $d=d_D(g,h)$ attained by a member
+of $\HH$, one has $d\,p_N(d)\le 32e$.
+\end{lemma}
+\begin{proof}
+We may suppose $d>32e$. If $md\le 1/2$, then $(1-d)^m\ge1-md\ge1/2$,
+so $d\le4e$ by \eqref{pair}. This leaves two cases.
+
+\paragraph{Moderate distances, $md>1/2$ and $d\le 1/2$.}
+Set $k=\lceil4M/d\rceil$ and $r=\lceil4md\rceil$.
+Then $k\le5M/d$ and $r\le6md$, so $rk\le30mM\le N$.
+By \eqref{usual}, $dp_k(d)\le 4e+d/4\le d/2$.
+To compare the block probability with \eqref{pair}, set $x=1/(2m)$.
+Bernoulli's inequality gives $(1-x)^m\ge 1/2$ and
+\[
+             (1-x)^r\le\frac1{(1+x)^r}
+                      \le\frac1{1+rx}\le\frac1{1+2d}\le 1-d .
+\]
+Hence $p_N(d)\le 2^{-r}\le (1-x)^{mr}\le(1-d)^m$ and
+$d p_N(d)\le 2e$.
+
+\paragraph{Large distances, $d\ge 1/2$.}
+Set $k=32M$ and $p=p_k(d)$. From \eqref{usual},
+\[
+                  p\le 4e/d+1/(32d)\le 3/16 .
+\]
+On the other hand, \eqref{rare} gives
+\[
+           (15/32)p\le (1-d)/2+2e\le(5/2)\max\{1-d,e\}.
+\]
+Multiplying yields $p^2\le\max\{1-d,e\}$. Use $2m$ blocks in
+\eqref{block} and then \eqref{pair} to obtain
+\[
+            d\,p_N(d)\le\max\{d(1-d)^m,d e^m\}\le 2e .
+\]
+This also handles $e=0$ without a limiting argument.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+On a finite support let $X,Y$ be the values of $Z$ on two independent
+halves of size $N$. Every consistent proper output on their union has
+distance at most $\min\{X,Y\}$. By symmetry, independence and
+Lemma~\ref{weak},
+\[
+ \E\min\{X,Y\}
+ \le 2\E[X\ind_{\{Y\ge X\}}]
+ = 2\E[X p_N(X)]\le64e.
+\]
+The weak estimate applies because every value of $X$ is attained.
+This use of two halves avoids a logarithmic loss from integrating a
+weak tail bound and allows atoms at every distance.
+
+Now let $D$ be general. For $L$ independent draws from $D$ let $Q_L$
+be the empirical marginal. Hold the learner $B$, the target $h$ and the
+original pair $(A,C)$ fixed. Its soundness on all marginals lets us apply
+the finite-support argument to $Q_L$, with right hand side
+$64\E_{Q_L^m} C$. The left hand side for this fixed target is the
+expectation under $Q_L^{n+1}$ of a bounded function of the training
+data and one test point, averaging learner coins. For any measurable
+$0\le f\le1$ of $j$ points,
+\[
+ \left|\E\!\left[\E_{Q_L^j}f\right]-\E_{D^j} f\right|
+       \le \binom j2/L ,
+\]
+by the same index argument as in \eqref{collision}. Average the
+finite-support inequality and let $L$ tend to infinity for fixed
+$n,m$. Thus the fixed-target error is at most $64\E_{D^m} C$.
+Take the supremum over $h$ and then use the certificate for $D$.
+\end{proof}
+
+\section{Scope and verification}
+
+Soundness for empirical marginals and the range $[0,1]$ of the certifier
+are both used. A restricted family of marginals may exclude those
+empirical distributions. The theorem makes no claim about that setting.
+The only measurability needed in the last step is that of the displayed
+fixed-target risks as sample expectations and of the certificates.
+The proof uses finite maximization only on finite supports.
+
+\paragraph{An example with arbitrarily small positive certificates.}
+Let $\mathcal X=\{a,b\}$, with $h_0$ identically zero and
+$h_1=\ind_{\{b\}}$. Write $q=D(a)$. Predict $h_0$ unless a label one
+has been observed, and certify with the indicator that every input was
+$a$. For every marginal the worst-target risk is $(1-q)q^m$ and the
+mean certificate is $q^m$. Equation~\eqref{pair} gives the lower bound
+$(1-q)q^m/2$ for any learner with $m$ observations. Thus the benchmark
+can approach zero even at fixed $m$. For target $h_0$ and $0<q<1$,
+the full event in \eqref{rare} at $d=1-q$ forces all real positions
+to equal $a$. Conditional on that event, even $h_1$ agrees everywhere
+on the test positions. This illustrates why one cannot treat those
+positions as fresh after conditioning on the full event.
+
+The accompanying Lean file verifies the switch potential and finite
+message bound, the fixed-pool averaging argument, the transfer inequalities
+from the stated moment estimates, the complete tail calculation and the
+two-half comparison. Its probability inputs are explicit hypotheses.
+The construction of the sampling experiments, their probabilistic
+identities and the general-domain passage are proved in this paper.
+The exact finite tests are independent checks. This is an AI-assisted
+independent preprint.
+
+\begin{thebibliography}{2}
+\bibitem{DP} S.~Dughmi and A.~F. Pour.
+\href{https://proceedings.mlr.press/v336/dughmi26a.html}{Relatively Smart:
+A New Approach for Instance-Optimal Learning}.
+In \emph{Proceedings of the 39th Conference on Learning Theory},
+PMLR 336, 2107--2144, 2026.
+\bibitem{DP2} S.~Dughmi and A.~F. Pour.
+\href{https://arxiv.org/abs/2609.10886v2}{Relatively Smart II:
+Tractable or Semi-Supervised Instance-Optimal Learning}.
+arXiv:2609.10886v2, 14 October 2026.
+\end{thebibliography}
+\end{document}

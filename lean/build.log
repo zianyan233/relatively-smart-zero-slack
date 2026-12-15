@@ -1,0 +1,25 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+ℹ [1016/1017] Built ZeroSlack (44s)
+info: ZeroSlack.lean:468:0: 'ZeroSlack.bern' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ZeroSlack.lean:469:0: 'ZeroSlack.cost_switch' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ZeroSlack.lean:470:0: 'ZeroSlack.cost_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ZeroSlack.lean:471:0: 'ZeroSlack.potential_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ZeroSlack.lean:472:0: 'ZeroSlack.potential_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ZeroSlack.lean:473:0: 'ZeroSlack.coding' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ZeroSlack.lean:474:0: 'ZeroSlack.pool' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ZeroSlack.lean:475:0: 'ZeroSlack.masked_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ZeroSlack.lean:476:0: 'ZeroSlack.paired_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ZeroSlack.lean:477:0: 'ZeroSlack.round_up' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ZeroSlack.lean:478:0: 'ZeroSlack.moderate_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ZeroSlack.lean:479:0: 'ZeroSlack.large_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ZeroSlack.lean:480:0: 'ZeroSlack.moderate_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ZeroSlack.lean:481:0: 'ZeroSlack.weak_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ZeroSlack.lean:482:0: 'ZeroSlack.ordered_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ZeroSlack.lean:483:0: 'ZeroSlack.two_halves' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ZeroSlack.lean:484:0: 'ZeroSlack.comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ZeroSlack.lean:485:0: 'ZeroSlack.transcript' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ZeroSlack.lean:486:0: 'ZeroSlack.masked_coordinate' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ZeroSlack.lean:487:0: 'ZeroSlack.gated_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ZeroSlack.lean:488:0: 'ZeroSlack.empirical_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (1017 jobs).
+PASS  21 theorems, all axiom reports checked, standard axioms only.

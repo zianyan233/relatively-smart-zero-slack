@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: "Please cite the preprint if you use the results or verification artifacts."
+title: "Relatively smart learning without additive error"
+type: software
+authors:
+  - family-names: Wang
+    given-names: Yuanhongde
+    orcid: "https://orcid.org/0009-0002-0915-1481"
+    website: "https://github.com/zianyan233"
+version: 1.0.0
+date-released: "2026-12-15"
+license: MIT
+keywords:
+  - PAC learning
+  - empirical risk minimization
+  - relatively smart learning
+  - distribution-dependent error
+  - Lean 4
+preferred-citation:
+  type: unpublished
+  title: "Relatively smart learning without additive error"
+  authors:
+    - family-names: Wang
+      given-names: Yuanhongde
+      orcid: "https://orcid.org/0009-0002-0915-1481"
+  year: 2026
+  notes: "Independent preprint, December 2026."

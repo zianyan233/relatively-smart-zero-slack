@@ -1,0 +1,15 @@
+.codex-tasks/
+.lake/
+*.olean
+*.ilean
+*.py[cod]
+__pycache__/
+.venv/
+paper/*.aux
+paper/*.log
+paper/*.out
+paper/*.fls
+paper/*.fdb_latexmk
+paper/*.synctex.gz
+.DS_Store
+lean/build.log.tmp
