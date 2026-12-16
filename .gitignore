@@ -1,4 +1,4 @@
-.codex-tasks/
+.*-tasks/
 .lake/
 *.olean
 *.ilean

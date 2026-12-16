@@ -1,0 +1,25 @@
+{
+  "title": "Relatively smart learning without additive error",
+  "authors": [
+    {
+      "name": "Yuanhongde Wang",
+      "orcid": "0009-0002-0915-1481"
+    }
+  ],
+  "date": "2026-12-15",
+  "status": "preprint",
+  "version": "1.0.0",
+  "license": "MIT",
+  "pdf": "paper/main.pdf",
+  "tex": "paper/main.tex",
+  "problemSources": [
+    {
+      "label": "COLT 2026 · Dughmi–Pour, §2, Definition 2.5, footnote 4 (PDF p. 6)",
+      "url": "https://raw.githubusercontent.com/mlresearch/v336/main/assets/dughmi26a/dughmi26a.pdf#page=6"
+    }
+  ],
+  "abstract": "In distribution-free realizable binary classification, every proper consistent learner on 128m(m+1)² samples has worst-target expected error at most 64 times any certifiable rate at m samples. The result allows zero certified error. Neither sample optimality nor a guarantee for arbitrary restricted marginal families is claimed.",
+  "aiDisclosure": "AI-assisted research preprint; the independent AI audit is not human peer review.",
+  "verification": "Lean 4.33.1 checks coding, transfer and tail calculations under explicit probabilistic hypotheses. The paper proves those hypotheses and the general-domain extension. Exact Python replays cover finite switch lists, sampling experiments and boundary cases. All 21 axiom queries report only standard axioms.",
+  "github": "https://github.com/zianyan233/relatively-smart-zero-slack"
+}

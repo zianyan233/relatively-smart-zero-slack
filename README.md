@@ -25,23 +25,22 @@ Independent blocks amplify the resulting probability bound. Comparing the two ha
 | Artifact | What it checks |
 | --- | --- |
 | [Paper](paper/main.pdf) | Complete proof, including the sampling arguments and passage from finite support to general domains |
-| [Lean 4](lean/ZeroSlack.lean) · [Build log](lean/build.log) | 21 theorems on coding, averaging, sampling inequalities, the tail bound from an explicit probability profile, and the two-half comparison |
-| [Exact replay](verification/verify.py) · [Run log](verify.log) | Integer and rational checks of the coding bound, both sampling experiments and all error-set families on three points containing the empty set |
+| [Lean 4](lean/ZeroSlack.lean) | 21 theorems on coding, averaging, sampling inequalities, the tail bound from an explicit probability profile, and the two-half comparison |
+| [Exact replay](verification/verify.py) · [Run log](verification/verify.log) | Integer and rational checks of the coding bound, both sampling experiments and all error-set families on three points containing the empty set |
 
 The Lean theorem `comparison` takes the probabilistic profile as a hypothesis. The paper establishes that profile from the learning definitions. The formalization does not cover the full measure-theoretic statement. See [the review](REVIEW.md) for the correspondence and assumptions.
 
 ## Reproduce
 
-Run from the repository root. Python 3.9 or later uses only the standard library. The Lean project pins Lean and Mathlib v4.33.1. The Linux wrapper serializes builds with `flock`. On a new checkout, fetch the Mathlib cache for the imports before compiling.
+Run from the repository root. Python 3.9 or later uses only the standard library. The Lean project pins Lean and Mathlib v4.33.1. On a new checkout, fetch the Mathlib cache for the imports before compiling.
 
 ```sh
 python3 verification/verify.py
-lean/locked.sh lake exe cache get $(awk '/^import / {print $2}' lean/ZeroSlack.lean)
-lean/check.sh
+(cd lean && lake exe cache get && lake env lean ZeroSlack.lean)
 (cd paper && pdflatex -halt-on-error main.tex && pdflatex -halt-on-error main.tex)
 ```
 
-The build checks an axiom report for every named theorem. The exact replay uses support-set inversion to evaluate worst consistent risks for all 2,304 observations at $m=2$, including cases with zero certified error.
+The source includes an axiom query for every named theorem. The exact replay uses support-set inversion to evaluate worst consistent risks for all 2,304 observations at $m=2$, including cases with zero certified error.
 
 ## Citation
 
