@@ -21,5 +21,6 @@
   "abstract": "In distribution-free realizable binary classification, every proper consistent learner on 128m(m+1)² samples has worst-target expected error at most 64 times any certifiable rate at m samples. The result allows zero certified error. Neither sample optimality nor a guarantee for arbitrary restricted marginal families is claimed.",
   "aiDisclosure": "AI-assisted research preprint; the independent AI audit is not human peer review.",
   "verification": "Lean 4.33.1 checks coding, transfer and tail calculations under explicit probabilistic hypotheses. The paper proves those hypotheses and the general-domain extension. Exact Python replays cover finite switch lists, sampling experiments and boundary cases. All 21 axiom queries report only standard axioms.",
-  "github": "https://github.com/zianyan233/relatively-smart-zero-slack"
+  "github": "https://github.com/zianyan233/relatively-smart-zero-slack",
+  "zenodoDoi": "10.5281/zenodo.25265349"
 }
